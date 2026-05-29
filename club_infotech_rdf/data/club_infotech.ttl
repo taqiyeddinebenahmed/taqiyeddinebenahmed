@@ -1,0 +1,128 @@
+@prefix club: <http://club-infotech.org/ontologie#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# ─────────────────────────────────────────
+# Ontologie
+# ─────────────────────────────────────────
+club:Membre       rdf:type owl:Class .
+club:Concours     rdf:type owl:Class .
+club:Catégorie    rdf:type owl:Class .
+club:Participation rdf:type owl:Class .
+club:Résultat     rdf:type owl:Class .
+
+club:aSpécialité  rdf:type owl:ObjectProperty .
+club:participeA   rdf:type owl:ObjectProperty .
+club:aScore       rdf:type owl:DatatypeProperty .
+club:aCoefficient rdf:type owl:DatatypeProperty .
+club:aObtenu      rdf:type owl:ObjectProperty .
+club:estVainqueur rdf:type owl:ObjectProperty .
+club:scoreCalculé rdf:type owl:DatatypeProperty .
+club:estQualifié  rdf:type owl:DatatypeProperty .
+club:nom          rdf:type owl:DatatypeProperty .
+club:titre        rdf:type owl:DatatypeProperty .
+club:catégorie    rdf:type owl:ObjectProperty .
+
+# ─────────────────────────────────────────
+# Catégories
+# ─────────────────────────────────────────
+club:Algorithmique rdf:type club:Catégorie ;
+    rdfs:label "Algorithmique" .
+
+club:DéveloppementWeb rdf:type club:Catégorie ;
+    rdfs:label "Développement Web" .
+
+club:IntelligenceArtificielle rdf:type club:Catégorie ;
+    rdfs:label "Intelligence Artificielle" .
+
+# ─────────────────────────────────────────
+# Concours
+# ─────────────────────────────────────────
+club:ConcoursMars2025 rdf:type club:Concours ;
+    club:titre "Concours Algo Mars 2025" ;
+    club:catégorie club:Algorithmique ;
+    club:aCoefficient "1.5"^^xsd:decimal .
+
+club:ConcoursJuin2025 rdf:type club:Concours ;
+    club:titre "Concours Web Juin 2025" ;
+    club:catégorie club:DéveloppementWeb ;
+    club:aCoefficient "1.2"^^xsd:decimal .
+
+club:ConcoursIA2025 rdf:type club:Concours ;
+    club:titre "Hackathon IA Octobre 2025" ;
+    club:catégorie club:IntelligenceArtificielle ;
+    club:aCoefficient "2.0"^^xsd:decimal .
+
+# ─────────────────────────────────────────
+# Membres
+# ─────────────────────────────────────────
+club:Ali rdf:type club:Membre ;
+    club:nom "Ali Bensalem" ;
+    club:aSpécialité club:Algorithmique ;
+    club:participeA club:ConcoursMars2025 ;
+    club:aScore "124"^^xsd:decimal ;
+    club:scoreCalculé "186.0"^^xsd:decimal .
+
+club:Sara rdf:type club:Membre ;
+    club:nom "Sara Khelifi" ;
+    club:aSpécialité club:Algorithmique ;
+    club:participeA club:ConcoursMars2025 ;
+    club:aScore "108"^^xsd:decimal ;
+    club:scoreCalculé "162.0"^^xsd:decimal .
+
+club:Mehdi rdf:type club:Membre ;
+    club:nom "Mehdi Touati" ;
+    club:aSpécialité club:DéveloppementWeb ;
+    club:participeA club:ConcoursJuin2025 ;
+    club:aScore "123"^^xsd:decimal ;
+    club:scoreCalculé "147.6"^^xsd:decimal .
+
+club:Amina rdf:type club:Membre ;
+    club:nom "Amina Larbi" ;
+    club:aSpécialité club:DéveloppementWeb ;
+    club:participeA club:ConcoursJuin2025 ;
+    club:aScore "114"^^xsd:decimal ;
+    club:scoreCalculé "136.8"^^xsd:decimal .
+
+club:Karim rdf:type club:Membre ;
+    club:nom "Karim Djebbar" ;
+    club:aSpécialité club:IntelligenceArtificielle ;
+    club:participeA club:ConcoursIA2025 ;
+    club:aScore "60"^^xsd:decimal ;
+    club:scoreCalculé "120.0"^^xsd:decimal .
+
+club:Yasmine rdf:type club:Membre ;
+    club:nom "Yasmine Benali" ;
+    club:aSpécialité club:IntelligenceArtificielle ;
+    club:participeA club:ConcoursIA2025 ;
+    club:aScore "55"^^xsd:decimal ;
+    club:scoreCalculé "110.0"^^xsd:decimal .
+
+club:Riad rdf:type club:Membre ;
+    club:nom "Riad Ferhat" ;
+    club:aSpécialité club:Algorithmique ;
+    club:participeA club:ConcoursMars2025 ;
+    club:aScore "85"^^xsd:decimal ;
+    club:scoreCalculé "127.5"^^xsd:decimal .
+
+# ─────────────────────────────────────────
+# Résultats (objets Résultat)
+# ─────────────────────────────────────────
+club:R1 rdf:type club:Résultat ;
+    club:aObtenu club:Ali ;
+    club:estVainqueur club:ConcoursMars2025 .
+
+club:R2 rdf:type club:Résultat ;
+    club:aObtenu club:Mehdi ;
+    club:estVainqueur club:ConcoursJuin2025 .
+
+club:R3 rdf:type club:Résultat ;
+    club:aObtenu club:Karim ;
+    club:estVainqueur club:ConcoursIA2025 .
+
+# Lien direct vainqueur
+club:Ali     club:estVainqueur club:ConcoursMars2025 .
+club:Mehdi   club:estVainqueur club:ConcoursJuin2025 .
+club:Karim   club:estVainqueur club:ConcoursIA2025 .

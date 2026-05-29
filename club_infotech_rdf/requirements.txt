@@ -1,0 +1,3 @@
+rdflib>=6.3.2
+rdflib-owlrl>=6.0.2
+sparqlwrapper>=2.0.0
